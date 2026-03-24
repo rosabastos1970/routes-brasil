@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROUTE'S BRASIL | Experiências Culturais Autênticas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --terracotta: #C65D3B;
+            --indigo: #2E3A59;
+            --amazon-green: #2D5016;
+            --golden: #D4A574;
+            --cream: #F5F1E8;
+            --charcoal: #1A1A1A;
+            --warm-white: #FEFCF7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--warm-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(254, 252, 247, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--terracotta);
+            color: var(--terracotta);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(198, 93, 59, 0.8), rgba(46, 58, 89, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23C65D3B" width="1200" height="800"/><path fill="%232E3A59" d="M0 400c200-50 400-100 600-50s400 100 600 50v400H0z" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23F5F1E8" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 200px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-50px) rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--golden);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--terracotta);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            border: 2px solid var(--terracotta);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(198, 93, 59, 0.4);
+            background: transparent;
+            color: var(--cream);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--cream);
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            padding: 8rem 5%;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--indigo);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--terracotta);
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(198, 93, 59, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--terracotta);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            transform: rotate(360deg);
+        }
+
+        .value-card h3 {
+            color: var(--indigo);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Experiences Section */
+        .experiences {
+            padding: 8rem 5%;
+            background: var(--warm-white);
+        }
+
+        .region-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--terracotta);
+            color: var(--terracotta);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--terracotta);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--terracotta), var(--golden));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image::before {
+            content: attr(data-icon);
+            font-size: 4rem;
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--indigo);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h3 {
+            color: var(--indigo);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-location {
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            color: var(--terracotta);
+            font-weight: 700;
+        }
+
+        /* Interactive Map Section */
+        .map-section {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, var(--cream), var(--warm-white));
+            text-align: center;
+        }
+
+        .brazil-map {
+            max-width: 1000px;
+            margin: 4rem auto;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .map-region {
+            padding: 2rem;
+            background: var(--cream);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .map-region:hover {
+            background: var(--terracotta);
+            color: white;
+            transform: scale(1.05);
+            border-color: var(--golden);
+        }
+
+        .map-region h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-region p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .region-highlight {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--golden);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 165, 116, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(212, 165, 116, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 165, 116, 0); }
+        }
+
+        /* Artisans Section */
+        .artisans {
+            padding: 8rem 5%;
+            background: var(--indigo);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artisans::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(198, 93, 59, 0.1);
+            border-radius: 50%;
+        }
+
+        .artisans-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .artisans-header h2 {
+            color: var(--cream);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .artisans-header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2rem;
+        }
+
+        .artisan-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .artisan-profile {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .artisan-profile:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .artisan-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 4px solid var(--golden);
+        }
+
+        .artisan-profile h3 {
+            color: var(--golden);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .artisan-craft {
+            color: var(--cream);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .artisan-profile p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 8rem 5%;
+            background: var(--warm-white);
+        }
+
+        .testimonial-carousel {
+            max-width: 1000px;
+            margin: 4rem auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            margin: 0 1rem;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--terracotta);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            color: var(--charcoal);
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--indigo);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-origin {
+            color: var(--terracotta);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--indigo);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--charcoal);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--indigo);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Source Sans Pro', sans-serif;
+            transition: border-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--terracotta);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: var(--indigo);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(198, 93, 59, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: var(--golden);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--terracotta);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--terracotta);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .map-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .experiences-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">ROUTE'S BRASIL</a>
+        <ul class="nav-links">
+            <li><a href="#philosophy">Filosofia</a></li>
+            <li><a href="#experiences">Experiências</a></li>
+            <li><a href="#artisans">Artesãos</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+        <div class="language-selector">
+            <button class="lang-btn active">PT</button>
+            <button class="lang-btn">EN</button>
+            <button class="lang-btn">ES</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ROUTE'S BRASIL</h1>
+            <p class="hero-subtitle">Turismo Cultural & Experiências Autênticas</p>
+            <p class="hero-tagline">"Mãos na massa, coração no Brasil"</p>
+            <a href="#experiences" class="cta-button">Descubra Nossas Rotas</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy" id="philosophy">
+        <div class="section-header fade-in">
+            <h2>Nossa Filosofia</h2>
+            <p>Acreditamos que o verdadeiro Brasil está nos encontros, nas mãos que criam, nas histórias compartilhadas. 
+            Não levamos turistas a pontos de selfie — conectamos viajantes com comunidades, saberes ancestrais e 
+            a alma do interior brasileiro.</p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-card fade-in">
+                <div class="value-icon">🤲</div>
+                <h3>Experiências Hands-On</h3>
+                <p>Aprenda diretamente com mestres artesãos. Tecelagem, cerâmica, forja, culinária tradicional — 
+                você não apenas observa, você cria.</p>
+            </div>
+            
+            <div class="value-card fade-in">
+                <div class="value-icon">🌿</div>
+                <h3>Turismo de Base Comunitária</h3>
+                <p>Estimulamos economia local. Cada experiência é desenvolvida em parceria com comunidades, 
+                garantindo renda justa e preservação cultural.</p>
+            </div>
+            
+            <div class="value-card fade-in">
+                <div class="value-icon">🗺️</div>
+                <h3>Rotas Inexploradas</h3>
+                <p>Esqueça o óbvio. Exploramos vilas esquecidas, sítios históricos, comunidades quilombolas 
+                e territórios indígenas (onde permitido).</p>
+            </div>
+            
+            <div class="value-card fade-in">
+                <div class="value-icon">♿</div>
+                <h3>Acessibilidade Real</h3>
+                <p>Roteiros adaptados para todos os corpos e capacidades. Inclusão não é opcional, 
+                é parte essencial da nossa operação.</p>
+            </div>
+            
+            <div class="value-card fade-in">
+                <div class="value-icon">🎭</div>
+                <h3>Imersão Cultural</h3>
+                <p>Festas juninas em vilarejos, rituais de matriz africana, música de raiz. 
+                Vivencie o Brasil que não aparece nos guias convencionais.</p>
+            </div>
+            
+            <div class="value-card fade-in">
+                <div class="value-icon">🌱</div>
+                <h3>Sustentabilidade</h3>
+                <p>Compromisso com práticas regenerativas, hospedagens sustentáveis e 
+                impacto ambiental positivo em cada rota.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="experiences" id="experiences">
+        <div class="section-header fade-in">
+            <h2>Experiências por Região</h2>
+            <p>Cada estado brasileiro guarda segredos artesanais únicos. Selecionamos atividades 
+            que preservam técnicas centenárias e promovem intercâmbio cultural genuíno.</p>
+        </div>
+
+        <div class="region-tabs fade-in">
+            <button class="tab-btn active" onclick="filterRegion('all')">Todas</button>
+            <button class="tab-btn" onclick="filterRegion('norte')">Norte</button>
+            <button class="tab-btn" onclick="filterRegion('nordeste')">Nordeste</button>
+            <button class="tab-btn" onclick="filterRegion('centro')">Centro-Oeste</button>
+            <button class="tab-btn" onclick="filterRegion('sudeste')">Sudeste</button>
+            <button class="tab-btn" onclick="filterRegion('sul')">Sul</button>
+        </div>
+
+        <div class="experiences-grid" id="experiencesGrid">
+            <!-- Norte -->
+            <div class="experience-card" data-region="norte">
+                <div class="card-image" data-icon="🧺">
+                    <span class="card-badge">Imersão 3 dias</span>
+                </div>
+                <div class="card-content">
+                    <h3>Trançado de Pirarucu</h3>
+                    <div class="card-location">📍 Santarém, Pará</div>
+                    <p class="card-description">
+                        Aprenda com ribeirinhos a técnica milenar de trançar fibras do pirarucu (peixe gigante da Amazônia) 
+                        para criar bolsas e acessórios sustentáveis. Inclui pescaria artesanal e culinária ribeirinha.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 3 dias / 2 noites</span>
+                        <span class="price">R$ 1.890</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card" data-region="norte">
+                <div class="card-image" data-icon="🎨" style="background: linear-gradient(135deg, #2D5016, #4a7c23);">
+                    <span class="card-badge">Workshop</span>
+                </div>
+                <div class="card-content">
+                    <h3>Pintura Corporal Indígena</h3>
+                    <div class="card-location">📍 Alter do Chão, Pará</div>
+                    <p class="card-description">
+                        Vivência com comunidade indígena (etnia Borari) aprendendo sobre urucum, genipapo e os significados 
+                        das pinturas rituais. Respeito total aos protocolos comunitários.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 1 dia</span>
+                        <span class="price">R$ 450</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nordeste -->
+            <div class="experience-card" data-region="nordeste">
+                <div class="card-image" data-icon="🏺" style="background: linear-gradient(135deg, #D4A574, #C65D3B);">
+                    <span class="card-badge">Oficina Intensiva</span>
+                </div>
+                <div class="card-content">
+                    <h3>Cerâmica Marajoara</h3>
+                    <div class="card-location">📍 Icoaraci, Belém/PA (trajeto ao Marajó)</div>
+                    <p class="card-description">
+                        Mestres artesãos ensinam as técnicas pré-colombianas de cerâmica com o famoso "liço" (parte da palmeira). 
+                        Crie sua própria peça utilizando métodos ancestrais.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 2 dias</span>
+                        <span class="price">R$ 980</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card" data-region="nordeste">
+                <div class="card-image" data-icon="🎭" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                    <span class="card-badge">Experiência Viva</span>
+                </div>
+                <div class="card-content">
+                    <h3>Confecção de Mamulengos</h3>
+                    <div class="card-location">📍 Triunfo, Pernambuco</div>
+                    <p class="card-description">
+                        No interior do sertão, aprenda a esculpir bonecos de madeira e a manipulá-los. 
+                        Inclui apresentação de teatro de mamulengo e jantar típico de cuscuz e charque.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 2 dias / 1 noite</span>
+                        <span class="price">R$ 1.250</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card" data-region="nordeste">
+                <div class="card-image" data-icon="�" style="background: linear-gradient(135deg, #CD853F, #8B4513);">
+                    <span class="card-badge">Rota do Couro</span>
+                </div>
+                <div class="card-content">
+                    <h3>Selaria Tradicional</h3>
+                    <div class="card-location">📍 Juazeiro do Norte, Ceará</div>
+                    <p class="card-description">
+                        Aprenda o ofício de selaria com mestres que forjam arreios, celas e produtos em couro cru. 
+                        Visita ao Mercado do Couro e produção de item personalizado.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 3 dias</span>
+                        <span class="price">R$ 1.450</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Centro-Oeste -->
+            <div class="experience-card" data-region="centro">
+                <div class="card-image" data-icon="💎" style="background: linear-gradient(135deg, #4682B4, #2E3A59);">
+                    <span class="card-badge">Garimpo Ético</span>
+                </div>
+                <div class="card-content">
+                    <h3>Lapidação de Pedras Preciosas</h3>
+                    <div class="card-location">📍 Cristalina, Goiás</div>
+                    <p class="card-description">
+                        Centro-Oeste é rico em gemas. Aprenda técnicas de lapidação com garimpeiros familiares, 
+                        trabalhando quartzo, ametista e ágata. Inclui visita a mina familiar.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 2 dias</span>
+                        <span class="price">R$ 1.680</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card" data-region="centro">
+                <div class="card-image" data-icon="🌾" style="background: linear-gradient(135deg, #DAA520, #B8860B);">
+                    <span class="card-badge">Vivência Rural</span>
+                </div>
+                <div class="card-content">
+                    <h3>Processamento Artesanal de Soja</h3>
+                    <div class="card-location">📍 Chapadão do Céu, Goiás</div>
+                    <p class="card-description">
+                        Em propriedade familiar, aprenda a fazer tofu, shoyu artesanal e leite de soja. 
+                        Refeições veganas preparadas na fazenda com ingredientes locais.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 2 dias / 1 noite</span>
+                        <span class="price">R$ 890</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sudeste -->
+            <div class="experience-card" data-region="sudeste">
+                <div class="card-image" data-icon="🪵" style="background: linear-gradient(135deg, #654321, #8B4513);">
+                    <span class="card-badge">Oficina Mestre</span>
+                </div>
+                <div class="card-content">
+                    <h3>Talha em Madeira Mineira</h3>
+                    <div class="card-location">📍 Santana do Deserto, Minas Gerais</div>
+                    <p class="card-description">
+                        Aprenda com mestres do barroco mineiro as técnicas de entalhe em madeira. 
+                        Produza um santo ou oratório usando ferramentas tradicionais e madeira de lei local.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 4 dias / 3 noites</span>
+                        <span class="price">R$ 2.340</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card" data-region="sudeste">
+                <div class="card-image" data-icon="🧵" style="background: linear-gradient(135deg, #DC143C, #8B0000);">
+                    <span class="card-badge">Tecelagem</span>
+                </div>
+                <div class="card-content">
+                    <h3>Renda de Bilros do Vale</h3>
+                    <div class="card-location">📍 Penha, Santa Catarina (Vale do Itajaí)</div>
+                    <p class="card-description">
+                        Imersão na tradição da renda de bilros trazida por imigrantes açorianos. 
+                        Aprenda a confeccionar toalhas e vestidos com técnica de 300 anos.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 3 dias</span>
+                        <span class="price">R$ 1.560</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sul -->
+            <div class="experience-card" data-region="sul">
+                <div class="card-image" data-icon="🧉" style="background: linear-gradient(135deg, #228B22, #006400);">
+                    <span class="card-badge">Cultura Gaúcha</span>
+                </div>
+                <div class="card-content">
+                    <h3>Preparo do Chimarrão Tradicional</h3>
+                    <div class="card-location">📍 Piratini, Rio Grande do Sul</div>
+                    <p class="card-description">
+                        Além de aprender a cevar mate, produza sua própria cuia de chimarrão e bomba 
+                        com artesãos de madeira e ourives. Inclui roda de chimarrão e histórias gaúchas.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 1 dia</span>
+                        <span class="price">R$ 580</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-card" data-region="sul">
+                <div class="card-image" data-icon="🎻" style="background: linear-gradient(135deg, #4B0082, #8B008B);">
+                    <span class="card-badge">Lutheria</span>
+                </div>
+                <div class="card-content">
+                    <h3>Construção de Violas Caipiras</h3>
+                    <div class="card-location">📍 Piraju, São Paulo (interior profundo)</div>
+                    <p class="card-description">
+                        Oficina de lutheria popular — construa seu próprio instrumento de cordas 
+                        com técnica de viola caipira. Acomodação em casa de agricultor familiar.
+                    </p>
+                    <div class="card-meta">
+                        <span class="duration">⏱️ 5 dias / 4 noites</span>
+                        <span class="price">R$ 3.200</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="section-header fade-in">
+            <h2>Explore o Mapa Cultural</h2>
+            <p>Clique nas regiões para descobrir as riquezas artesanais de cada canto do Brasil</p>
+        </div>
+        
+        <div class="brazil-map fade-in">
+            <div class="map-container">
+                <div class="map-grid">
+                    <div class="map-region" onclick="highlightRegion('norte')">
+                        <h4>Norte</h4>
+                        <p>Amazônia & Cerrado</p>
+                        <small>Fibras naturais, cerâmica indígena, borracha</small>
+                    </div>
+                    <div class="map-region" onclick="highlightRegion('nordeste')">
+                        <h4>Nordeste</h4>
+                        <p>Sertão & Zona da Mata</p>
+                        <small>Renda, couro, barro, madeira</small>
+                    </div>
+                    <div class="map-region" onclick="highlightRegion('centro')">
+                        <h4>Centro-Oeste</h4>
+                        <p>Pantanal & Cerrado</p>
+                        <small>Garimpo ético, artesanato rural</small>
+                    </div>
+                    <div class="map-region" onclick="highlightRegion('sudeste')">
+                        <h4>Sudeste</h4>
+                        <p>Minas & Vale</p>
+                        <small>Talha, tecelagem, ourivesaria</small>
+                    </div>
+                    <div class="map-region" onclick="highlightRegion('sul')">
+                        <h4>Sul</h4>
+                        <p>Pampas & Serra</p>
+                        <small>Tradição gaúcha, imigração</small>
+                    </div>
+                    <div class="map-region" style="background: var(--terracotta); color: white;">
+                        <h4>Rota's Plus</h4>
+                        <p>Expedições Especiais</p>
+                        <small>Quilombos, terras indígenas, sítios históricos</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artisans Section -->
+    <section class="artisans" id="artisans">
+        <div class="artisans-header fade-in">
+            <h2>Nossos Mestres Artesãos</h2>
+            <p>Conheça alguns dos guardiões do saber tradicional brasileiro que compartilham suas técnicas em nossas experiências</p>
+        </div>
+
+        <div class="artisan-showcase">
+            <div class="artisan-profile fade-in">
+                <div class="artisan-avatar">👵</div>
+                <h3>Dona Raimunda</h3>
+                <div class="artisan-craft">Mestra em Trançado de Palha</div>
+                <p>"Aprendi com minha avó a trançar palha de carnaúba. Cada bolsa leva três dias de trabalho. 
+                Quando ensino visitantes, sinto que o conhecimento não vai morrer comigo."</p>
+                <small>📍 Juazeiro do Norte, CE</small>
+            </div>
+
+            <div class="artisan-profile fade-in">
+                <div class="artisan-avatar">👨‍🌾</div>
+                <h3>Seu Antônio</h3>
+                <div class="artisan-craft">Mestre em Talha em Madeira</div>
+                <p>"Minha família esculpe santos há cinco gerações. A madeira fala com a gente, 
+                diz o que quer ser. Eu só ajudo ela a nascer."</p>
+                <small>📍 Santana do Deserto, MG</small>
+            </div>
+
+            <div class="artisan-profile fade-in">
+                <div class="artisan-avatar">🧑‍🎨</div>
+                <h3>Tio Chico</h3>
+                <div class="artisan-craft">Mamulengeiro Mestre</div>
+                <p>"O mamulengo é a alma do sertão. Cada boneco tem personalidade. 
+                Quando o turista faz o primeiro movimento, vejo a magia acontecer."</p>
+                <small>📍 Triunfo, PE</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header fade-in">
+            <h2>Histórias de Viajantes</h2>
+        </div>
+        
+        <div class="testimonial-carousel fade-in">
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">
+                    Nunca imaginei que aprender a fazer cerâmica Marajoaria seria tão transformador. 
+                    Não é só sobre a peça que levei para casa, é sobre as histórias da Dona Maria, 
+                    o almoço na casa dela, o cheiro da terra. É o Brasil real.
+                </p>
+                <div class="testimonial-author">Marie Dubois</div>
+                <div class="testimonial-origin">Lyon, França</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h3>Vamos Criar Sua Rota?</h3>
+                <p>Cada viagem é única. Conte-nos seus interesses, tempo disponível e nível de acessibilidade necessário. 
+                Montamos roteiros personalizados que conectam você com o Brasil autêntico.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            rota@routesbrasil.com.br
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <strong>WhatsApp</strong><br>
+                            +55 (11) 99999-8888
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Base Operacional</strong><br>
+                            São Paulo, SP | Belém, PA | Recife, PE
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form fade-in">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="country">País de Origem</label>
+                        <input type="text" id="country" name="country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest">Região de Interesse</label>
+                        <select id="interest" name="interest">
+                            <option value="">Selecione...</option>
+                            <option value="norte">Norte (Amazônia)</option>
+                            <option value="nordeste">Nordeste</option>
+                            <option value="centro">Centro-Oeste</option>
+                            <option value="sudeste">Sudeste</option>
+                            <option value="sul">Sul</option>
+                            <option value="varias">Múltiplas Regiões</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="accessibility">Necessidades de Acessibilidade</label>
+                        <textarea id="accessibility" name="accessibility" placeholder="Descreva quaisquer necessidades especiais de mobilidade, alimentação, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Conte-nos sobre sua viagem dos sonhos</label>
+                        <textarea id="message" name="message" placeholder="Quanto tempo tem disponível? Que tipo de artesanato gostaria de aprender?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar Pedido de Rota Personalizada</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ROUTE'S BRASIL</h4>
+                <p>Conectando viajantes com a alma do Brasil através de experiências artesanais autênticas e inclusivas.</p>
+                <div class="social-links">
+                    <a href="#">IG</a>
+                    <a href="#">FB</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Experiências</h4>
+                <ul>
+                    <li><a href="#">Norte</a></li>
+                    <li><a href="#">Nordeste</a></li>
+                    <li><a href="#">Centro-Oeste</a></li>
+                    <li><a href="#">Sudeste</a></li>
+                    <li><a href="#">Sul</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Informações</h4>
+                <ul>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Acessibilidade</a></li>
+                    <li><a href="#">Sustentabilidade</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Imprensa</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Termos de Serviço</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Seguro Viagem</a></li>
+                    <li><a href="#">Cancelamento</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 ROUTE'S BRASIL. Todos os direitos reservados. | CNPJ: 00.000.000/0001-00</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Region filtering
+        function filterRegion(region) {
+            // Update active button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.experience-card');
+            cards.forEach(card => {
+                if (region === 'all' || card.dataset.region === region) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Map region highlight
+        function highlightRegion(region) {
+            // Scroll to experiences
+            document.getElementById('experiences').scrollIntoView({ behavior: 'smooth' });
+            
+            // Trigger filter after scroll
+            setTimeout(() => {
+                const buttons = document.querySelectorAll('.tab-btn');
+                buttons.forEach(btn => {
+                    if (btn.textContent.toLowerCase().includes(region) || 
+                        (region === 'centro' && btn.textContent.includes('Centro'))) {
+                        btn.click();
+                    }
+                });
+            }, 800);
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--terracotta);
+                color: white;
+                padding: 1.5rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 600;
+                animation: slideIn 0.5s ease;
+            `;
+            notification.textContent = 'Obrigado! Sua solicitação de rota foi enviada. Entraremos em contato em até 24h.';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease';
+                setTimeout(() => notification.remove(), 500);
+            }, 5000);
+            
+            this.reset();
+        });
+
+        // Add slide animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Language selector (visual only for demo)
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
